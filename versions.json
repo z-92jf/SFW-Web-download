@@ -1,5 +1,5 @@
 {
-	"updated": "2026-11-22",
+	"updated": "2026-12-13",
 	"site": "https://sfw.us.ci",
 	"dependencies": [
 		{
@@ -40,6 +40,26 @@
 		}
 	],
 	"versions": [
+		{
+			"version": "1.1.5",
+			"date": "2026-12-13",
+			"stage": "正式版",
+			"note": "新增文本差异比对与 MC 工具箱，主菜单与工具箱改为边框分组，启动画面换成滑块动画",
+			"files": [
+				{
+					"label": "安装版",
+					"file": "Setup.SERVICES.FOR.Windows.1.1.5.exe",
+					"size": "5.40 MB",
+					"md5": "8b9b11e4b1a3ca304ef2e3dd09949a70"
+				},
+				{
+					"label": "免安装包",
+					"file": "SERVICES.FOR.Wiindows.1.1.5.zip",
+					"size": "6.01 MB",
+					"md5": "dbded435108bc422707b88c1736db036"
+				}
+			]
+		},
 		{
 			"version": "1.1.4",
 			"date": "2026-11-22",
