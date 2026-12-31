@@ -1,5 +1,5 @@
 {
-	"updated": "2026-12-13",
+	"updated": "2026-12-27",
 	"site": "https://sfw.us.ci",
 	"dependencies": [
 		{
@@ -40,6 +40,26 @@
 		}
 	],
 	"versions": [
+		{
+			"version": "1.2.0",
+			"date": "2026-12-27",
+			"stage": "正式版",
+			"note": "以 GNU GPLv3 开源；SFWL启动器扩充（版本隔离、全局设置、Modrinth 模组管理），设置中心三层",
+			"files": [
+				{
+					"label": "安装版",
+					"file": "Setup.SERVICES.FOR.Windows.1.2.0.exe",
+					"size": "5.38 MB",
+					"md5": "729a5deb1fa64518f7cec0a26221f6e0"
+				},
+				{
+					"label": "免安装包",
+					"file": "SERVICES.FOR.Windows.1.2.0.zip",
+					"size": "5.79 MB",
+					"md5": "64ad0a685a0bd9dadbbe12d589ff7c6f"
+				}
+			]
+		},
 		{
 			"version": "1.1.5",
 			"date": "2026-12-13",
