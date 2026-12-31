@@ -56,8 +56,8 @@ SFW-Web-download/
 > 三个 `.msu` 是 Windows 7 / 8.1 的 Universal C Runtime 补丁。Win10 及以上系统自带这个运行库，
 > 不需要装；Win7 SP1 / 8.1 缺了会报「计算机中丢失 api-ms-win-crt-runtime-l1-1-0.dll」。
 >
-> ⚠ 换补丁文件时 **三处要一起改**：`versions.json` 的 `dependencies` 段、`index.html` 里的下载区和 MD5、
-> 官网 `src/data/site.ts` 的 `runtimeDeps`。任一处漏改，用户下载到的就是旧文件或对不上号的 MD5。
+> ⚠ 换补丁文件时 **三处要一起改**：`versions.json` 的 `dependencies` 段、`index.html` 里的下载区和 MD5 / SHA-256、
+> 官网 `src/data/site.ts` 的 `runtimeDeps`。任一处漏改，用户下载到的就是旧文件或对不上号的校验值。
 >
 > ⚠ Cloudflare Pages 单文件上限 25 MiB。Windows 8.1 的 **KB2919355 有 724 MB，放不进来**，
 > 所以 8.1 用的是 KB2999226（约 1 MB），不是那个更新汇总包。
@@ -216,11 +216,11 @@ Cloudflare Pages 对「找不到的路径」有一个默认行为：如果站点
 3. 提交并推送，Cloudflare 会自动重新部署（约 1 分钟）
 4. **去官网改 `src/data/site.ts`**：
    - `links.download` 换成新文件名
-   - `releases` 数组最前面加一个新版本，**两个文件都要带 `md5`**
-     （弹窗底部的「文件MD5值」就是读这里）
-5. 算 MD5 的办法：`Get-FileHash .\文件名 -Algorithm MD5`
+   - `releases` 数组最前面加一个新版本，**两个文件都要带 `md5` 和 `sha256`**
+     （弹窗底部的「文件校验值」就是读这里）
+5. 算校验值的办法：`Get-FileHash .\文件名 -Algorithm MD5` 和 `Get-FileHash .\文件名 -Algorithm SHA256`
 
-`versions.json` 的格式（**`md5` 字段不能省，页面会显示它**）：
+`versions.json` 的格式（**`md5` 和 `sha256` 字段不能省，页面会显示它们**）：
 
 ```json
 {
@@ -237,13 +237,15 @@ Cloudflare Pages 对「找不到的路径」有一个默认行为：如果站点
 					"label": "安装版",
 					"file": "Setup.SERVICES.FOR.Windows.1.1.4.exe",
 					"size": "6.1 MB",
-					"md5": "填这个文件真实的 32 位 MD5"
+					"md5": "填这个文件真实的 32 位 MD5",
+					"sha256": "填这个文件真实的 64 位 SHA-256"
 				},
 				{
 					"label": "免安装包",
 					"file": "SERVICES.FOR.Windows.1.1.4.zip",
 					"size": "6.6 MB",
-					"md5": "填这个文件真实的 32 位 MD5"
+					"md5": "填这个文件真实的 32 位 MD5",
+					"sha256": "填这个文件真实的 64 位 SHA-256"
 				}
 			]
 		}

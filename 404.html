@@ -69,8 +69,17 @@
 	<p class="small">如果你是从别的地方复制来的地址，建议回下载页重新选一个。</p>
 	<a class="btn" href="/">返回下载列表</a>
 	<p class="small" style="margin-top:22px">
-		© 2026-2027 加法工作室 · <a href="https://sfw.us.ci" style="color:var(--brand);text-decoration:none">官网</a>
+		© <span id="copyYear">2025-2027</span> 加法工作室 · 以 GPLv3 授权 · <a href="https://sfw.us.ci" style="color:var(--brand);text-decoration:none">官网</a>
 	</p>
 </div>
+<script>
+	//页脚版权年份：起始年固定 2025，结束年按当前年份算（和官网一致）
+	(function () {
+		var el = document.getElementById('copyYear');
+		if (!el) return;
+		var y = new Date().getFullYear();
+		el.textContent = y > 2025 ? '2025-' + y : '2025';
+	})();
+</script>
 </body>
 </html>
